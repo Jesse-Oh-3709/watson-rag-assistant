@@ -4,6 +4,8 @@
 [![IBM watsonx](https://img.shields.io/badge/IBM-watsonx.ai-blue.svg)](https://www.ibm.com/products/watsonx-ai)
 [![Docker](https://img.shields.io/badge/docker-supported-blue.svg)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-watson--rag--assistant-green.svg)](https://github.com/Jesse-Oh-3709/watson-rag-assistant)
+[![Demo](https://img.shields.io/badge/Demo-Ready-brightgreen.svg)](https://github.com/Jesse-Oh-3709/watson-rag-assistant)
 
 A lightweight demo showcasing IBM watsonx for partner Q&A over proprietary documents using Retrieval-Augmented Generation (RAG).
 
