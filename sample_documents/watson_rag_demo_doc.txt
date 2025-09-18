@@ -1,0 +1,188 @@
+# Watson RAG Assistant - Demo Document
+
+## Overview
+The Watson RAG Assistant is a powerful AI-powered document question-answering system that combines IBM watsonx.ai with advanced retrieval-augmented generation (RAG) technology.
+
+## Key Features
+
+### 1. Document Processing
+- **PDF Ingestion**: Automatically extracts text from PDF documents
+- **Intelligent Chunking**: Splits documents into optimal chunks for retrieval
+- **Vector Embeddings**: Creates semantic embeddings using state-of-the-art models
+- **FAISS Integration**: Uses Facebook AI Similarity Search for fast retrieval
+
+### 2. AI-Powered Responses
+- **IBM watsonx.ai**: Leverages enterprise-grade language models
+- **Context-Aware**: Provides answers based on your specific documents
+- **Source Attribution**: Shows which documents were used for each answer
+- **Multiple Model Support**: Works with various IBM foundation models
+
+### 3. User Interface
+- **Web Interface**: Clean, modern interface for easy interaction
+- **Real-time Chat**: Conversational interface with typing indicators
+- **Document Management**: Upload and manage document collections
+- **Export Functionality**: Save chat history and results
+
+## Getting Started
+
+### Prerequisites
+- Python 3.11 or higher
+- IBM watsonx.ai API credentials
+- Docker (optional, for containerized deployment)
+
+### Installation Steps
+1. Clone the repository
+2. Install dependencies: `pip install -r requirements.txt`
+3. Configure Watson credentials in `.env` file
+4. Add PDF documents to the `documents/` folder
+5. Run the application: `python run.py`
+6. Open http://localhost:5000 in your browser
+
+### Configuration
+The system supports various configuration options:
+- **Chunk Size**: Control how documents are split (default: 1000 characters)
+- **Model Selection**: Choose from available watsonx models
+- **Temperature**: Adjust response creativity (0.0-1.0)
+- **Retrieval Count**: Number of document chunks to retrieve (default: 5)
+
+## Use Cases
+
+### Enterprise Documentation
+- Employee handbooks and policies
+- Technical documentation and APIs
+- Training materials and guides
+- Compliance and regulatory documents
+
+### Customer Support
+- Product manuals and troubleshooting guides
+- FAQ databases
+- Support ticket resolution
+- Knowledge base queries
+
+### Research and Development
+- Research papers and publications
+- Patent documents
+- Technical specifications
+- Market research reports
+
+## Architecture
+
+### Components
+1. **Document Processor**: Handles PDF ingestion and chunking
+2. **Vector Database**: FAISS index for semantic search
+3. **Watson Client**: Interface to IBM watsonx.ai
+4. **Flask API**: REST endpoints for web interface
+5. **Frontend**: React-based user interface
+
+### Data Flow
+1. Documents are uploaded and processed
+2. Text is extracted and chunked
+3. Embeddings are created and stored
+4. User asks a question
+5. Relevant chunks are retrieved
+6. Watson generates contextual response
+7. Answer is returned with sources
+
+## Performance Metrics
+
+### Retrieval Accuracy
+- Target: >85% relevant document retrieval
+- Measured by semantic similarity scores
+- Optimized through chunk size tuning
+
+### Response Quality
+- Factual accuracy based on source documents
+- Completeness of answers
+- Appropriate use of context
+
+### System Performance
+- Sub-second retrieval times
+- Scalable to thousands of documents
+- Memory-efficient vector storage
+
+## Security and Privacy
+
+### Data Protection
+- Documents processed locally by default
+- No data sent to external services without consent
+- Configurable data retention policies
+
+### Access Control
+- API key authentication
+- Role-based access (enterprise version)
+- Audit logging for compliance
+
+## Troubleshooting
+
+### Common Issues
+1. **Watson Connection**: Verify API credentials and network access
+2. **Document Processing**: Ensure PDFs contain extractable text
+3. **Memory Usage**: Monitor system resources during ingestion
+4. **Response Quality**: Adjust chunk size and retrieval parameters
+
+### Performance Optimization
+- Use appropriate chunk sizes for your document types
+- Monitor retrieval quality metrics
+- Tune model parameters for your use case
+- Consider document preprocessing for better extraction
+
+## API Reference
+
+### Endpoints
+- `GET /api/health`: System health check
+- `POST /api/ingest`: Upload and process documents
+- `POST /api/query`: Ask questions about documents
+- `POST /api/search`: Search for similar document chunks
+
+### Example Usage
+```python
+import requests
+
+# Health check
+response = requests.get('http://localhost:5000/api/health')
+print(response.json())
+
+# Ask a question
+query_data = {"query": "What are the main features?"}
+response = requests.post('http://localhost:5000/api/query', json=query_data)
+print(response.json())
+```
+
+## Deployment Options
+
+### Local Development
+- Run directly with Python
+- Use Docker for consistent environment
+- Jupyter notebooks for experimentation
+
+### Production Deployment
+- Docker containers with orchestration
+- Kubernetes deployment manifests
+- Load balancing and scaling
+- Monitoring and logging integration
+
+### Cloud Deployment
+- IBM Cloud integration
+- AWS/Azure container services
+- Managed database services
+- CDN for static assets
+
+## Contributing
+
+We welcome contributions to improve the Watson RAG Assistant:
+- Bug reports and feature requests
+- Code contributions and documentation
+- Performance optimizations
+- New integrations and extensions
+
+## Support
+
+For technical support:
+- Check the troubleshooting guide
+- Review system logs and metrics
+- Contact your IBM representative
+- Join the developer community
+
+---
+
+This document serves as a comprehensive guide to the Watson RAG Assistant system. For the latest updates and detailed technical documentation, please refer to the official repository and IBM watsonx.ai documentation.

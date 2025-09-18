@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  watson-rag-assistant:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=false
+    env_file:
+      - .env
+    volumes:
+      - ./documents:/app/documents:ro
+      - ./data:/app/data
+      - ./notebooks:/app/notebooks:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a reverse proxy for production deployment
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - watson-rag-assistant
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  data:
+    driver: local
+  documents:
+    driver: local
